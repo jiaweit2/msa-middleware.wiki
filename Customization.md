@@ -18,6 +18,8 @@ Format as follows:
 }
 ```
 Notes:
-* `Annotator Module Name` is the name of the annotator file, excluding the file extension suffix, such as "yolo" corresponding to "yolo.py".
+* `Module Name` is the name of the corresponding custom file, excluding the file extension suffix, such as for annotator module "yolo" corresponding to the file "yolo.py".
 * `Complexity` should be an integer from 0 to 100.
 * `Sensor Name` is also the module name of a sensor file.
+* `"rules" - entity` means that an entity can be annotated by some combinations of annotators. In the above example, entity can be annotated by `Annotator Module Name 1` and `Annotator Module Name 2` together, or, `Annotator Module Name 3` alone.
+* `server_ip` is the ZeroMQ message broker's IP address. One broker is needed. Use `./start.sh -s` to start a server (broker) at a node.

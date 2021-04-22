@@ -1,13 +1,7 @@
-## Global Configuration
-In the following format:
+## Configuration
+`middleware/custom/confs/global-conf.json` in the following format:
 ```
 {
-    "annotator_presets": {
-        Node ID: [Annotator Module Name, Complexity, Sensor Name]
-    },
-    "sensor_presets": {
-        Node ID: [Sensor Name, Source, "long,lat"]
-    }, 
     "rules": {
         Entity: [
             [Annotator Module Name 1, Annotator Module Name 2],
@@ -17,9 +11,19 @@ In the following format:
     "server_ip": IP address of the broker
 }
 ```
+`middleware/custom/confs/conf-{Node ID}.json` in the following format:
+```
+    "annotator_presets": [
+        [Annotator Module Name, Complexity, Sensor Name],
+        [Annotator Module Name, Complexity, Sensor Name]
+    ],
+    "sensor_presets": [
+        [Sensor Name, Source, "long,lat"]
+    ] 
+```
 Notes:
-* This should be set before the middleware runs and cannot be modified at run-time.
-* In practice, only the **current** node's information must be defined and will be used. If the user wants to run the entire network using Mininet, all nodes' information may be defined in this single file.
+* Both `global_conf.json` and `conf-{Current Node ID}.json` should be set before the current node runs and cannot be modified at run-time.
+* `global_conf.json` should remain the same for all nodes.
 * `Module Name` is the name of the custom file under the corresponding folder of `middleware/custom/`, excluding the file extension suffix, such as for annotator module "yolo" corresponding to the file "yolo.py".
 * `Complexity` should be an integer from 0 to 100.
 * `Sensor Name` is also the name of a sensor file under `middleware/custom/sensors/`.

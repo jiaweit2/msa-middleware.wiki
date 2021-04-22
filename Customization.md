@@ -19,9 +19,10 @@ In the following format:
 ```
 Notes:
 * This should be set before the middleware runs and cannot be modified at run-time.
-* `Module Name` is the name of the corresponding custom file, excluding the file extension suffix, such as for annotator module "yolo" corresponding to the file "yolo.py".
+* In practice, only the **current** node's information must be defined and will be used. If the user wants to run the entire network using Mininet, all nodes' information may be defined in this single file.
+* `Module Name` is the name of the custom file under the corresponding folder of `middleware/custom/`, excluding the file extension suffix, such as for annotator module "yolo" corresponding to the file "yolo.py".
 * `Complexity` should be an integer from 0 to 100.
-* `Sensor Name` is also the module name of a sensor file.
+* `Sensor Name` is also the name of a sensor file under `middleware/custom/sensors/`.
 * `"rules" - entity` means that an entity can be annotated by some combinations of annotators. In the above example, entity can be annotated by `Annotator Module Name 1` and `Annotator Module Name 2` together, or, `Annotator Module Name 3` alone.
 * `server_ip` is the ZeroMQ message broker's IP address. One broker is needed. Use `./start.sh -s` to start a server (broker) at a node.
 

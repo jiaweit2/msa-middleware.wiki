@@ -1,5 +1,5 @@
 ## Configuration
-`middleware/custom/confs/global-conf.json` in the following format:
+For global configuration, `middleware/custom/confs/global-conf.json` is in the following format:
 ```
 {
     "rules": {
@@ -11,7 +11,7 @@
     "server_ip": IP address of the broker
 }
 ```
-`middleware/custom/confs/conf-{Node ID}.json` in the following format:
+For configuration of each node, `middleware/custom/confs/conf-{Node ID}.json` is in the following format:
 ```
     "annotator_presets": [
         [Annotator Module Name, Complexity, Sensor Name],
